@@ -7,10 +7,10 @@ pipeline {
     environment {
      PATH = "C:\\Program Files\\Docker\\Docker\\resources\\bin;${env.PATH}"
            JAVA_HOME = 'C:\\Program Files\\Java\\jdk-21'  // Adjust to your actual JDK pat
-        SONARQUBE_SERVER = 'SonarQubeServer'  // The name of the SonarQube server configured in Jenkins
-        SONAR_TOKEN = 'sqa_4a9cd5ae8e65c1d8a59395010075d01f8b60170e' // Store the token securely
+        SONAR = 'Sonar'
+        SONAR_TOKEN = 'sqa_3fbbf528df6ded7a6f9f6bdb15c7716e23cc1366' // Store the token securely
         DOCKERHUB_CREDENTIALS_ID = 'Docker_Hub'
-        DOCKERHUB_REPO = 'amirdirin/sep2_week5_f2025_inclass'
+        DOCKERHUB_REPO = 'georgiiafa/week5-inclass'
         DOCKER_IMAGE_TAG = 'latest'
 
 
@@ -31,7 +31,7 @@ pipeline {
 
         stage('SonarQube Analysis') {
                     steps {
-                        withSonarQubeEnv('SonarQubeServer') {
+                        withSonarQubeEnv("${env.SONAR}") {
                             bat """
                                 ${tool 'SonarScanner'}\\bin\\sonar-scanner ^
                                 -Dsonar.projectKey=devops-demo ^
