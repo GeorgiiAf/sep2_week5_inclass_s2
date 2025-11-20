@@ -33,7 +33,7 @@ pipeline {
             steps {
                 withSonarQubeEnv("${env.SONAR}") {
                     bat """
-                        ${tool 'SonarScanner'}\\bin\\sonar-scanner ^
+                        sonar-scanner ^
                         -Dsonar.projectKey=devops-demo ^
                         -Dsonar.sources=src ^
                         -Dsonar.projectName=DevOps-Demo ^
